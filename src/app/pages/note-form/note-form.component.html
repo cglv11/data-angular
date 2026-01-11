@@ -1,0 +1,29 @@
+<div class="max-w-xl mx-auto bg-white p-6 shadow">
+  <h1 class="text-xl font-bold mb-4">
+    {{ isEdit ? 'Editar nota' : 'Nueva nota' }}
+  </h1>
+
+  <form (ngSubmit)="save()" class="space-y-4">
+    <input
+      [(ngModel)]="title"
+      name="title"
+      placeholder="Título"
+      class="w-full border p-2 rounded"
+      required
+    />
+
+    <textarea
+      [(ngModel)]="content"
+      name="content"
+      placeholder="Contenido"
+      class="w-full border p-2 rounded"
+      rows="4"
+      required
+    ></textarea>
+
+    <div class="flex gap-2">
+      <button type="submit" class="rounded text-white bg-blue-600 py-2 px-4">Guardar</button>
+      <button type="button" (click)="goBack()" class="border px-4 py-2 rounded">Cancelar</button>
+    </div>
+  </form>
+</div>
